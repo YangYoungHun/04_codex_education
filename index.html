@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GitHub Pages에 바로 배포할 수 있는 개발자 포트폴리오 웹사이트 템플릿">
+  <meta name="theme-color" content="#16213e">
+  <title>홍길동 | Developer Portfolio</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap");
+
+    :root {
+      --bg: #f7f1e8;
+      --bg-strong: #efe4d1;
+      --panel: rgba(255, 252, 247, 0.72);
+      --panel-strong: rgba(255, 255, 255, 0.86);
+      --ink: #16213e;
+      --muted: #576277;
+      --accent: #ef6c57;
+      --accent-strong: #d94841;
+      --accent-alt: #2a9d8f;
+      --line: rgba(22, 33, 62, 0.12);
+      --shadow: 0 24px 70px rgba(22, 33, 62, 0.12);
+      --radius-xl: 30px;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --max-width: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: "Noto Sans KR", sans-serif;
+      background:
+        radial-gradient(circle at 12% 15%, rgba(239, 108, 87, 0.2), transparent 26%),
+        radial-gradient(circle at 82% 10%, rgba(42, 157, 143, 0.18), transparent 24%),
+        linear-gradient(135deg, #fffaf4 0%, var(--bg) 52%, var(--bg-strong) 100%);
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.24) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.24) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(circle at center, black 42%, transparent 92%);
+      opacity: 0.34;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .shell {
+      width: min(var(--max-width), calc(100% - 28px));
+      margin: 0 auto;
+      padding: 24px 0 72px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      position: sticky;
+      top: 16px;
+      z-index: 10;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-family: "Sora", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), #ffb366);
+      color: #fff;
+      box-shadow: 0 14px 24px rgba(239, 108, 87, 0.28);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav a,
+    .header-cta {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 0.96rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .nav a {
+      color: var(--muted);
+    }
+
+    .nav a:hover,
+    .header-cta:hover {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .header-cta {
+      background: rgba(22, 33, 62, 0.06);
+      font-weight: 700;
+    }
+
+    .notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(22, 33, 62, 0.08);
+      color: var(--muted);
+    }
+
+    .notice strong {
+      color: var(--ink);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .hero-copy,
+    .hero-card,
+    .section {
+      padding: 34px;
+      animation: rise 0.8s ease-out both;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(42, 157, 143, 0.12);
+      color: #136f64;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-alt), var(--accent));
+      box-shadow: 0 0 0 6px rgba(42, 157, 143, 0.08);
+    }
+
+    h1,
+    h2,
+    h3,
+    .display {
+      margin: 0;
+      font-family: "Sora", sans-serif;
+      letter-spacing: -0.04em;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: clamp(2.8rem, 6vw, 5.4rem);
+      line-height: 0.94;
+    }
+
+    .hero-lead {
+      margin: 24px 0 0;
+      max-width: 44rem;
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .button,
+    .button-ghost,
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .button {
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      box-shadow: 0 16px 28px rgba(217, 72, 65, 0.24);
+    }
+
+    .button-ghost {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(22, 33, 62, 0.08);
+    }
+
+    .button:hover,
+    .button-ghost:hover,
+    .link-pill:hover {
+      transform: translateY(-2px);
+    }
+
+    .signal-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+      padding: 0;
+      margin: 26px 0 0;
+    }
+
+    .signal-list li {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(22, 33, 62, 0.08);
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .hero-card {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .profile-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      font-family: "Sora", sans-serif;
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(22, 33, 62, 0.92), rgba(42, 157, 143, 0.94)),
+        linear-gradient(135deg, var(--accent), #ffb366);
+    }
+
+    .profile-meta p,
+    .profile-meta strong {
+      margin: 0;
+    }
+
+    .profile-meta p {
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .profile-tag {
+      display: inline-flex;
+      margin-top: 10px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(239, 108, 87, 0.12);
+      color: var(--accent-strong);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .focus-box {
+      padding: 22px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--line);
+    }
+
+    .focus-box p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .focus-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.66));
+      border: 1px solid var(--line);
+    }
+
+    .focus-card span {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .focus-card strong {
+      font-size: 1.04rem;
+    }
+
+    .section {
+      margin-top: 22px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .section-head p {
+      margin: 0;
+      max-width: 36rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    h2 {
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+    }
+
+    .about-grid,
+    .skill-grid,
+    .project-grid,
+    .process-grid,
+    .contact-grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .about-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+    }
+
+    .about-copy,
+    .fact-box,
+    .skill-card,
+    .project-card,
+    .process-card,
+    .contact-card {
+      padding: 24px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.74);
+      border: 1px solid var(--line);
+    }
+
+    .about-copy p,
+    .fact-box p,
+    .project-card p,
+    .process-card p,
+    .contact-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .about-copy p + p {
+      margin-top: 14px;
+    }
+
+    .fact-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .fact-list li {
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(22, 33, 62, 0.08);
+    }
+
+    .fact-list li:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .fact-label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .fact-value {
+      font-weight: 700;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .skill-card h3,
+    .project-card h3,
+    .process-card h3,
+    .contact-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.16rem;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(22, 33, 62, 0.06);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 100%;
+    }
+
+    .project-label {
+      display: inline-flex;
+      width: fit-content;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(42, 157, 143, 0.12);
+      color: #136f64;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .project-meta {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+    }
+
+    .link-pill {
+      background: rgba(255, 255, 255, 0.84);
+      border: 1px solid rgba(22, 33, 62, 0.08);
+      font-size: 0.94rem;
+    }
+
+    .process-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .process-step {
+      display: inline-flex;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(239, 108, 87, 0.1);
+      color: var(--accent-strong);
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: stretch;
+    }
+
+    .contact-card strong {
+      display: block;
+      margin-bottom: 10px;
+      font-family: "Sora", sans-serif;
+      font-size: 1.12rem;
+      letter-spacing: -0.03em;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding: 10px 8px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .about-grid,
+      .contact-grid,
+      .skill-grid,
+      .project-grid,
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-copy,
+      .hero-card,
+      .section {
+        padding: 24px;
+      }
+
+      .section-head,
+      .notice,
+      .site-header {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .shell {
+        width: min(var(--max-width), calc(100% - 18px));
+      }
+
+      h1 {
+        font-size: clamp(2.3rem, 11vw, 4rem);
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="panel site-header">
+      <a class="brand" href="#top" aria-label="홈으로 이동">
+        <span class="brand-mark">HG</span>
+        <span>Hong Gil Dong</span>
+      </a>
+      <nav class="nav" aria-label="주요 섹션">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#process">Process</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="header-cta" href="mailto:your-email@example.com">your-email@example.com</a>
+    </header>
+
+    <section class="notice" aria-label="편집 안내">
+      <strong>샘플 콘텐츠가 들어 있습니다.</strong>
+      <span>이름, 소개 문구, 링크, 프로젝트 설명만 바꾸면 바로 GitHub Pages에 배포할 수 있습니다.</span>
+    </section>
+
+    <section class="hero">
+      <div class="panel hero-copy" id="top">
+        <span class="eyebrow">GitHub Pages Ready</span>
+        <h1>홍길동,<br>아이디어를 실제 제품으로 연결하는 개발자</h1>
+        <p class="hero-lead">
+          사용자에게 이해하기 쉬운 인터페이스와 팀에 도움이 되는 자동화 도구를 만드는 개발자입니다.
+          빠르게 구조를 잡고, 필요한 기능을 구현하고, 다음 실험으로 이어질 수 있는 결과물을 만드는 데 집중합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/your-id" target="_blank" rel="noreferrer">GitHub 보기</a>
+          <a class="button-ghost" href="#projects">대표 프로젝트 보기</a>
+        </div>
+        <ul class="signal-list" aria-label="핵심 키워드">
+          <li>Frontend Development</li>
+          <li>AI Workflow</li>
+          <li>Product Thinking</li>
+          <li>Open to Collaborate</li>
+        </ul>
+      </div>
+
+      <aside class="panel hero-card" aria-label="프로필 요약">
+        <div class="profile-row">
+          <div class="avatar">HG</div>
+          <div class="profile-meta">
+            <strong>홍길동</strong>
+            <p>Frontend Developer · AI Builder</p>
+            <span class="profile-tag">포트폴리오 샘플 템플릿</span>
+          </div>
+        </div>
+
+        <div class="focus-box">
+          <h2>현재 집중하는 것</h2>
+          <p>작고 명확한 문제를 빠르게 웹 제품으로 만들고, 반복되는 작업은 자동화로 줄이는 흐름을 좋아합니다.</p>
+        </div>
+
+        <div class="focus-grid">
+          <div class="focus-card">
+            <span>Base</span>
+            <strong>Seoul, Korea</strong>
+          </div>
+          <div class="focus-card">
+            <span>Main Stack</span>
+            <strong>HTML · CSS · JavaScript</strong>
+          </div>
+          <div class="focus-card">
+            <span>Learning</span>
+            <strong>React · TypeScript · Python</strong>
+          </div>
+          <div class="focus-card">
+            <span>Working Style</span>
+            <strong>Fast, Clear, Iterative</strong>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="panel section" id="about">
+      <div class="section-head">
+        <div>
+          <h2>About</h2>
+        </div>
+        <p>짧은 자기소개만으로도 충분하지만, 이 섹션에는 어떤 문제를 좋아하고 어떤 방식으로 일하는지 담아두면 포트폴리오가 더 살아납니다.</p>
+      </div>
+
+      <div class="about-grid">
+        <article class="about-copy">
+          <p>
+            복잡한 정보를 이해하기 쉬운 화면과 흐름으로 바꾸는 일을 좋아합니다.
+            기획 문서를 코드로 옮기는 과정에서 사용자가 실제로 무엇을 느끼고 어떤 맥락에서 클릭하는지까지 함께 고민합니다.
+          </p>
+          <p>
+            최근에는 정적인 웹페이지를 넘어, AI 기능을 연결하거나 작업 자동화를 더해 실제 생산성을 높이는 작은 도구를 만드는 데 관심이 많습니다.
+            포트폴리오 역시 단순한 이력 나열보다 문제 해결 방식과 결과를 보여주는 방향을 지향합니다.
+          </p>
+        </article>
+
+        <aside class="fact-box">
+          <ul class="fact-list">
+            <li>
+              <span class="fact-label">Email</span>
+              <div class="fact-value">your-email@example.com</div>
+            </li>
+            <li>
+              <span class="fact-label">GitHub</span>
+              <div class="fact-value"><a href="https://github.com/your-id" target="_blank" rel="noreferrer">github.com/your-id</a></div>
+            </li>
+            <li>
+              <span class="fact-label">Blog</span>
+              <div class="fact-value"><a href="https://your-domain.com" target="_blank" rel="noreferrer">https://your-domain.com</a></div>
+            </li>
+            <li>
+              <span class="fact-label">Focus</span>
+              <div class="fact-value">React, TypeScript, UI Engineering, AI Automation</div>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="panel section" id="skills">
+      <div class="section-head">
+        <div>
+          <h2>Skills</h2>
+        </div>
+        <p>기술 스택은 모두 적기보다 실제로 프로젝트에서 사용한 것 위주로 정리하는 편이 더 설득력 있습니다.</p>
+      </div>
+
+      <div class="skill-grid">
+        <article class="skill-card">
+          <h3>Frontend</h3>
+          <p>깔끔한 구조, 반응형 레이아웃, 사용자 흐름이 자연스러운 인터페이스 구현에 강점을 둡니다.</p>
+          <div class="chip-list">
+            <span class="chip">HTML5</span>
+            <span class="chip">CSS3</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Responsive UI</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <h3>Frameworks</h3>
+          <p>학습 중이거나 프로젝트에 적용 중인 프레임워크를 함께 보여주면 성장 방향이 분명해집니다.</p>
+          <div class="chip-list">
+            <span class="chip">React</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">Next.js</span>
+            <span class="chip">Tailwind</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <h3>Backend & Data</h3>
+          <p>간단한 API 연동과 데이터 저장, 자동화 스크립트까지 이어지는 작업을 다룰 수 있습니다.</p>
+          <div class="chip-list">
+            <span class="chip">Node.js</span>
+            <span class="chip">Python</span>
+            <span class="chip">Firebase</span>
+            <span class="chip">Supabase</span>
+          </div>
+        </article>
+
+        <article class="skill-card">
+          <h3>Workflow</h3>
+          <p>협업과 반복 개선에 필요한 기본 흐름을 갖추고, 문서화와 정리에도 신경 씁니다.</p>
+          <div class="chip-list">
+            <span class="chip">GitHub</span>
+            <span class="chip">Figma</span>
+            <span class="chip">Notion</span>
+            <span class="chip">OpenAI API</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel section" id="projects">
+      <div class="section-head">
+        <div>
+          <h2>Featured Projects</h2>
+        </div>
+        <p>아래 프로젝트는 샘플입니다. 실제 배포 후에는 본인의 작업 2~4개만 선별해서 역할, 문제, 결과 중심으로 교체하면 좋습니다.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project-card">
+          <span class="project-label">Sample Project 01</span>
+          <h3>Prompt Studio</h3>
+          <p>팀이 프롬프트와 실험 결과를 한눈에 관리할 수 있도록 설계한 AI 워크플로 대시보드입니다.</p>
+          <div class="project-meta">
+            <p><strong>역할:</strong> 기획, UI 설계, 프론트엔드 구현</p>
+            <p><strong>핵심 포인트:</strong> 복잡한 실험 기록을 보기 쉬운 카드와 상태 흐름으로 정리</p>
+          </div>
+          <div class="chip-list">
+            <span class="chip">React</span>
+            <span class="chip">TypeScript</span>
+            <span class="chip">OpenAI API</span>
+            <span class="chip">Supabase</span>
+          </div>
+          <div class="project-links">
+            <a class="link-pill" href="https://your-id.github.io/prompt-studio/" target="_blank" rel="noreferrer">Live Demo</a>
+            <a class="link-pill" href="https://github.com/your-id/prompt-studio" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-label">Sample Project 02</span>
+          <h3>Study Sprint</h3>
+          <p>학습 목표를 주간 단위로 관리하고, 복습 리듬을 시각적으로 확인할 수 있는 개인 학습 관리 웹앱입니다.</p>
+          <div class="project-meta">
+            <p><strong>역할:</strong> 서비스 구조 설계, 화면 구현, 배포</p>
+            <p><strong>핵심 포인트:</strong> 사용자가 현재 진도를 잃지 않도록 간결한 정보 구조 설계</p>
+          </div>
+          <div class="chip-list">
+            <span class="chip">HTML</span>
+            <span class="chip">CSS</span>
+            <span class="chip">JavaScript</span>
+            <span class="chip">Firebase</span>
+          </div>
+          <div class="project-links">
+            <a class="link-pill" href="https://your-id.github.io/study-sprint/" target="_blank" rel="noreferrer">Live Demo</a>
+            <a class="link-pill" href="https://github.com/your-id/study-sprint" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <span class="project-label">Sample Project 03</span>
+          <h3>Portfolio OS</h3>
+          <p>프로젝트 기록, 회고, 실험 아이디어를 정리해 다음 작업으로 자연스럽게 이어지게 만드는 개인 작업 시스템입니다.</p>
+          <div class="project-meta">
+            <p><strong>역할:</strong> 정보 구조 설계, UI 디자인, 콘텐츠 구성</p>
+            <p><strong>핵심 포인트:</strong> 단순한 이력 나열이 아닌 문제 해결 흐름을 보여주는 포트폴리오 방식 실험</p>
+          </div>
+          <div class="chip-list">
+            <span class="chip">UI Design</span>
+            <span class="chip">Content Strategy</span>
+            <span class="chip">GitHub Pages</span>
+            <span class="chip">Static Site</span>
+          </div>
+          <div class="project-links">
+            <a class="link-pill" href="https://your-id.github.io/portfolio-os/" target="_blank" rel="noreferrer">Live Demo</a>
+            <a class="link-pill" href="https://github.com/your-id/portfolio-os" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel section" id="process">
+      <div class="section-head">
+        <div>
+          <h2>Process</h2>
+        </div>
+        <p>프로젝트 설명에 작업 방식을 함께 보여주면 단순 결과물보다 더 신뢰감 있는 인상을 줄 수 있습니다.</p>
+      </div>
+
+      <div class="process-grid">
+        <article class="process-card">
+          <span class="process-step">STEP 01</span>
+          <h3>Understand</h3>
+          <p>문제를 먼저 구조화하고, 누가 무엇 때문에 불편한지 짧게라도 명확히 정의합니다.</p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-step">STEP 02</span>
+          <h3>Design</h3>
+          <p>핵심 화면과 사용자 흐름을 단순하게 설계해 빠르게 첫 버전을 만들 수 있게 준비합니다.</p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-step">STEP 03</span>
+          <h3>Build</h3>
+          <p>정적 페이지부터 동적 기능까지 필요한 수준으로 구현하고, 배포 가능한 형태로 정리합니다.</p>
+        </article>
+
+        <article class="process-card">
+          <span class="process-step">STEP 04</span>
+          <h3>Iterate</h3>
+          <p>피드백과 사용 데이터를 바탕으로 더 명확하고 더 빠른 다음 버전으로 개선합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel section" id="contact">
+      <div class="section-head">
+        <div>
+          <h2>Contact</h2>
+        </div>
+        <p>마지막 영역은 너무 길지 않게, 바로 연락할 수 있는 링크 두세 개만 남기는 편이 가장 실용적입니다.</p>
+      </div>
+
+      <div class="contact-grid">
+        <article class="contact-card">
+          <h3>함께 만들 프로젝트가 있다면</h3>
+          <p>
+            프론트엔드 작업, 개인 브랜딩 사이트, AI 기능을 더한 작은 웹앱, 학습용 프로젝트까지 가볍게 이야기 나눌 수 있습니다.
+            아래 링크만 실제 정보로 바꾸면 이 페이지는 바로 연락 창구 역할까지 하게 됩니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="mailto:your-email@example.com">이메일 보내기</a>
+            <a class="button-ghost" href="https://github.com/your-id" target="_blank" rel="noreferrer">GitHub 방문</a>
+          </div>
+        </article>
+
+        <aside class="contact-card">
+          <strong>Email</strong>
+          <p>your-email@example.com</p>
+          <strong style="margin-top: 18px;">GitHub</strong>
+          <p>https://github.com/your-id</p>
+          <strong style="margin-top: 18px;">Blog</strong>
+          <p>https://your-domain.com</p>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="footer">
+      © <span id="year"></span> 홍길동 · Built for GitHub Pages
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
